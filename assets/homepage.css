@@ -1,0 +1,47 @@
+/* December updates */
+.december-posts { align-items: start; margin-bottom: 2rem; }
+.december-posts .post-body h3 { margin: 0 0 .25rem; }
+.post-video{display:grid;place-items:center;position:relative;aspect-ratio:16/9;text-decoration:none;background:var(--soft);color:var(--fg)}
+.post-video img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.post-video img[hidden]{display:none}
+.post-play{z-index:1;display:grid;place-items:center;width:3rem;height:3rem;border-radius:50%;background:#161618;color:#fff;border:2px solid #fff}
+.post-video:focus-visible{outline:3px solid var(--accent);outline-offset:-4px}
+
+.post-watch {
+  position: absolute;
+  inset: auto auto .5rem .5rem;
+  padding: .15rem .45rem;
+  border-radius: .25rem;
+  background: #161618;
+  color: #fff;
+  font-size: .875rem;
+}
+.post-photo { display: block; }
+.post-photo img { object-fit: contain; background: var(--soft); }
+.post-photo:focus-visible { outline: 3px solid var(--accent); outline-offset: -4px; }
+
+/* Homepage Share dialog */
+.share-link-label { display: block; font-weight: 650; margin-block: .8rem .3rem; }
+.share-link-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .55rem; }
+.share-url,
+.share-link-row button,
+.share-primary button {
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--dark-control-border, var(--line, #ccd4ce));
+  font: 650 .85rem system-ui, sans-serif;
+  padding: .5rem .7rem;
+}
+.share-url { width: 100%; box-sizing: border-box; background: var(--bg, #f7f8f4); color: inherit; }
+.share-link-row button { background: var(--accent, #185942); color: var(--bg, #fff); cursor: pointer; }
+.share-primary { display: flex; margin-block: .7rem; }
+.share-primary:empty { margin-block: .7rem 0; }
+.share-primary button { background: var(--bg, #f7f8f4); color: inherit; cursor: pointer; }
+.share-actions a, .share-actions button, .share-qr button {
+  min-height: 44px;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+}
+.share-close { min-width: 44px; min-height: 44px; }
+.share-qr canvas[hidden], .share-qr button[hidden] { display: none; }
