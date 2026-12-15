@@ -6,7 +6,7 @@
     if(m==='auto')root.removeAttribute('data-theme');else root.setAttribute('data-theme',m);
     var dark=m==='dark'||(m==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);
     var meta=document.querySelector('meta[name=theme-color]');
-    if(meta)meta.setAttribute('content',dark?'#11231d':'#f8f7f1');
+    if(meta)meta.setAttribute('content',dark?'#000':'#f8f7f1');
   }
   apply(get());
   window.__setTheme=function(m){try{m==='auto'?localStorage.removeItem(KEY):localStorage.setItem(KEY,m)}catch(e){}apply(m);mark(m)};
