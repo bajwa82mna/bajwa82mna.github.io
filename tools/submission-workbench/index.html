@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://api.crossref.org https://doaj.org; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#f8f7f1">
+<title>Submission &amp; Transfer Workbench | Shoaib Munir</title>
+<meta name="description" content="Confidential browser-local manuscript submission and journal-transfer readiness workbench: journal matching, 2-click backup transfer, BibTeX/RIS &amp; DOI/ORCID/ISSN hygiene, EXIF-scrubbed DPI figure export, and unified dossier.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Dr. Shoaib Munir">
+<meta name="applicable-device" content="pc,mobile">
+<meta name="mobile-agent" content="format=html5;url=https://smbajwa.com/tools/submission-workbench/">
+<meta name="format-detection" content="telephone=no,email=no,address=no">
+<link rel="canonical" href="https://smbajwa.com/tools/submission-workbench/">
+<link rel="alternate" hreflang="en" href="https://smbajwa.com/tools/submission-workbench/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="smbajwa.com">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Submission &amp; Transfer Workbench">
+<meta property="og:description" content="Confidential browser-local manuscript submission and journal-transfer readiness workbench.">
+<meta property="og:url" content="https://smbajwa.com/tools/submission-workbench/">
+<meta property="og:image" content="https://smbajwa.com/assets/og/submission-workbench.png?v=33">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Submission and Transfer Workbench — Manuscript readiness tool with local file processing">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Submission &amp; Transfer Workbench">
+<meta name="twitter:description" content="Confidential browser-local manuscript submission and journal-transfer readiness workbench.">
+<meta name="twitter:image" content="https://smbajwa.com/assets/og/submission-workbench.png?v=33">
+<meta name="twitter:image:alt" content="Submission and Transfer Workbench — Manuscript readiness tool with local file processing">
+<meta itemprop="name" content="Submission &amp; Transfer Workbench">
+<meta itemprop="description" content="Confidential browser-local manuscript submission and journal-transfer readiness workbench.">
+<meta itemprop="image" content="https://smbajwa.com/assets/og/wechat-thumb.png?v=33">
+<link rel="manifest" href="/site.webmanifest?v=33">
+<link rel="apple-touch-icon" href="/assets/logo/favicon-180.png?v=33">
+<link rel="icon" href="/assets/logo/favicon-32.png?v=33" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="/style.css?v=33">
+<link rel="stylesheet" href="/tools/_shared/css/tool-shell.css?v=33">
+<link rel="stylesheet" href="/tools/_shared/css/share.css?v=33">
+<link rel="stylesheet" href="styles.css?v=33">
+<script src="/theme.js?v=33"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Submission & Transfer Workbench","applicationCategory":"EducationalApplication","operatingSystem":"Any modern browser","isAccessibleForFree":true,"description":"Confidential browser-local manuscript submission and journal-transfer readiness workbench with optional Crossref DOI lookup.","url":"https://smbajwa.com/tools/submission-workbench/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://smbajwa.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://smbajwa.com/tools/"},{"@type":"ListItem","position":3,"name":"Submission & Transfer Workbench","item":"https://smbajwa.com/tools/submission-workbench/"}]},{"@type":"HowTo","name":"How to prepare a confidential manuscript for submission or journal transfer","step":[{"@type":"HowToStep","name":"Shortlist target and backup journals","text":"Match your manuscript locally against 36 curated journals and pick Primary Target (#1) and Transfer Backup (#2)."},{"@type":"HowToStep","name":"Run reference and identifier hygiene","text":"Check pasted or local BibTeX/RIS files for duplicates, missing fields, DOI syntax, and ORCID/ISSN/ISBN checksums."},{"@type":"HowToStep","name":"Preflight figures for DPI and privacy","text":"Preview print width and effective DPI without upscaling and export EXIF-scrubbed PNG or JPEG files with embedded DPI metadata."},{"@type":"HowToStep","name":"Export readiness dossier","text":"Review Checked, Action Needed, and Not Run items and export JSON, CSV, Markdown, or print reports."}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="tool-hero tool-hero--compact">
+<div class="wb-wrap">
+<nav aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/tools/">Tools</a><span aria-hidden="true">/</span><span aria-current="page">Submission &amp; Transfer Workbench</span></nav>
+<p class="eyebrow">Confidential manuscript workflow · $0.000/run · no server</p>
+<h1>Submission &amp; Transfer Workbench</h1>
+<p class="promise">Match primary and backup journals locally, switch to your transfer backup in two clicks with a comparison of available verified fields, check references and ORCID/ISSN/ISBN/DOI hygiene, export EXIF-scrubbed DPI figures, and generate a unified readiness dossier.</p>
+<div class="hero-meta-row">
+<div class="chips privacy-chip">
+<span>Local-only by default</span>
+<span>36 curated journals</span>
+<span>EXIF-scrubbed DPI export</span>
+<span><a href="/tools/privacy-and-sources/">Privacy and sources</a></span>
+</div>
+<div class="hero-actions">
+<button type="button" data-share data-share-url="https://smbajwa.com/tools/submission-workbench/" data-share-title="Submission &amp; Transfer Workbench" data-share-text="Confidential browser-local manuscript submission and journal-transfer readiness workbench — smbajwa.com">Share workbench</button>
+</div>
+</div>
+</div>
+</header>
+
+<div class="wb-privacy-bar" role="region" aria-label="Workspace privacy status and network ledger">
+<div class="wb-wrap wb-privacy-inner">
+<span id="privacy-badge" class="wb-privacy-badge"><span class="wb-privacy-dot" aria-hidden="true"></span>Files stay in your browser. Optional DOI checks contact Crossref.</span>
+<div class="wb-bar-actions">
+<button type="button" id="btn-load-demo" class="wb-btn wb-btn--primary">Load Synthetic Plant-Science Demo</button>
+<button type="button" id="btn-toggle-ledger" class="wb-btn" aria-expanded="false" aria-controls="network-ledger-drawer">Inspect Network Ledger (0 requests)</button>
+</div>
+</div>
+</div>
+
+<div class="wb-wrap">
+<div id="demo-banner" class="wb-demo-banner" role="status" aria-live="polite" hidden>
+<span><strong>Synthetic Demo Dataset — Not a Real Submission.</strong> Loaded 100% locally (0 network calls). Replace with your own manuscript or reset session anytime.</span>
+<button type="button" id="btn-clear-demo" class="wb-btn">Clear Demo</button>
+</div>
+
+<section id="network-ledger-drawer" class="wb-ledger-drawer" aria-labelledby="ledger-heading" hidden>
+<div class="wb-card-head">
+<h2 id="ledger-heading">Live Network Ledger</h2>
+<button type="button" id="btn-close-ledger" class="wb-btn">Close ledger</button>
+</div>
+<p>This ledger records Crossref DOI lookup attempts since opening or resetting the Workbench. It shows the DOI, whether Crossref returned an HTTP response, and whether verification succeeded. Crossref may receive a DOI even when your browser receives no response.</p>
+<div class="wb-table-wrap">
+<table class="wb-table">
+<thead><tr><th>HKT Timestamp</th><th>Provider</th><th>Endpoint</th><th>DOI in request</th><th>Purpose</th><th>HTTP response &amp; disclosure</th><th>Verification</th></tr></thead>
+<tbody id="ledger-tbody"><tr><td colspan="7">No Crossref DOI requests attempted in this session.</td></tr></tbody>
+</table>
+</div>
+</section>
+</div>
+
+<main id="main-content" class="wb-wrap" tabindex="-1">
+<nav class="wb-stepper" aria-label="Workbench steps">
+<button type="button" class="wb-step-btn" data-step="1" aria-current="step"><span class="wb-step-num">Step 1</span><span>Target &amp; Transfer Journals</span></button>
+<button type="button" class="wb-step-btn" data-step="2"><span class="wb-step-num">Step 2</span><span>References &amp; Identifiers</span></button>
+<button type="button" class="wb-step-btn" data-step="3"><span class="wb-step-num">Step 3</span><span>Figures &amp; DPI Preflight</span></button>
+<button type="button" class="wb-step-btn" data-step="4"><span class="wb-step-num">Step 4</span><span>Readiness Dossier</span></button>
+</nav>
+
+<div class="wb-layout">
+<div class="wb-main-col">
+
+<section id="step-panel-1" class="wb-panel" aria-labelledby="step-heading-1">
+<h2 id="step-heading-1" tabindex="-1">Step 1 — Target &amp; Transfer Journal Shortlist</h2>
+<p>Enter your manuscript title, abstract, and keywords locally to match against our source-dated 36-journal plant/life-science &amp; multidisciplinary rulepack. Nothing leaves your browser.</p>
+
+<div class="wb-field">
+<label for="ms-title">Manuscript title</label>
+<input id="ms-title" class="wb-input" type="text" placeholder="Enter working manuscript title…">
+</div>
+<div class="wb-field">
+<label for="ms-abstract">Abstract (local lexical matching only)</label>
+<textarea id="ms-abstract" class="wb-textarea" placeholder="Paste abstract (~50–250 words for strongest lexical matching)…"></textarea>
+</div>
+<div class="wb-field">
+<label for="ms-keywords">Keywords (comma-separated)</label>
+<input id="ms-keywords" class="wb-input" type="text" placeholder="e.g., Solanum, heat stress, alternative splicing, calcium signaling">
+</div>
+
+<p id="short-input-hint" class="wb-hint" role="status" aria-live="polite" hidden>Your input has fewer than 25 words. Add a fuller abstract or more specific biological terms for stronger local lexical matching.</p>
+
+<div class="wb-compare-pair" aria-label="Selected target and transfer backup journals">
+<div class="wb-journal-slot wb-journal-slot--primary" id="slot-primary">
+<h3>Primary Target (#1)</h3>
+<div id="primary-summary"><p>Not selected yet. Pick a journal from the shortlist below.</p></div>
+</div>
+<div class="wb-journal-slot" id="slot-backup">
+<h3>Transfer Backup (#2)</h3>
+<div id="backup-summary"><p>Not selected yet. Pick a second journal to enable 2-click transfer recalculation.</p></div>
+</div>
+</div>
+
+<div id="transfer-delta-bar" class="wb-delta-bar" aria-live="polite" hidden>
+<div id="transfer-delta-text"></div>
+<button type="button" id="btn-switch-backup" class="wb-btn wb-btn--primary">Switch to Backup Journal (#2)</button>
+</div>
+
+<h3>Filter &amp; match local journal rulepack (<span id="rulepack-count">36</span> journals · snapshot 2026-12-15)</h3>
+<div class="wb-grid-3">
+<div class="wb-field">
+<label for="filter-search">Filter by journal / ISSN</label>
+<input id="filter-search" class="wb-input" type="search" placeholder="Title, publisher, or ISSN">
+</div>
+<div class="wb-field">
+<label for="filter-oa">OA model</label>
+<select id="filter-oa" class="wb-select">
+<option value="all">All OA models</option>
+<option value="full-oa">Full OA</option>
+<option value="diamond-oa">Diamond OA</option>
+<option value="hybrid">Hybrid (OA optional)</option>
+</select>
+</div>
+<div class="wb-field">
+<label for="filter-max-apc">Max verified APC (USD)</label>
+<input id="filter-max-apc" class="wb-input" type="number" min="0" step="100" placeholder="No cap" aria-describedby="apc-scope">
+<small id="apc-scope">A cap lists only fees with verified USD values. Check the article scope in the evidence.</small>
+</div>
+</div>
+<div class="wb-row wb-mb-sm">
+<div class="wb-field wb-field-inline">
+<label for="filter-category">Category</label>
+<select id="filter-category" class="wb-select">
+<option value="all">All categories</option>
+<option value="Plant biology">Plant biology</option>
+<option value="Horticulture">Horticulture</option>
+<option value="Plant physiology">Plant physiology</option>
+<option value="Genomics">Genomics</option>
+<option value="Genetics &amp; breeding">Genetics &amp; breeding</option>
+<option value="Biotechnology">Biotechnology</option>
+<option value="Methods">Methods</option>
+<option value="Plant pathology">Plant pathology</option>
+<option value="Agronomy">Agronomy</option>
+<option value="Multidisciplinary">Multidisciplinary</option>
+</select>
+</div>
+<button type="button" id="btn-reset-filters" class="wb-btn wb-align-end">Reset Filters</button>
+</div>
+
+<p id="match-status" role="status" aria-live="polite"></p>
+<div id="journal-results" class="wb-cards"></div>
+
+<div class="wb-step-footer">
+<span></span>
+<button type="button" class="wb-btn wb-btn--primary" data-goto-step="2">Continue to Step 2: References &rarr;</button>
+</div>
+</section>
+<section id="step-panel-2" class="wb-panel" aria-labelledby="step-heading-2" hidden>
+<h2 id="step-heading-2" tabindex="-1">Step 2 — Reference, Identifier &amp; Retraction Hygiene</h2>
+<p>Paste or upload <code>.bib</code>, <code>.ris</code>, <code>.txt</code>, or <code>.json</code> (max 5 MB, 500 entries). Word <code>.docx</code> and <code>.pdf</code> files are rejected cleanly with export guidance. Local hygiene runs with 0 network calls.</p>
+
+<div class="wb-field">
+<label for="ref-file">Upload local reference file (.bib, .ris, .txt, .json)</label>
+<input id="ref-file" class="wb-input" type="file" accept=".bib,.ris,.txt,.json,text/plain,application/json">
+</div>
+<div class="wb-field">
+<label for="ref-input">Reference list (BibTeX, RIS, CSL-JSON, or one citation per line)</label>
+<textarea id="ref-input" class="wb-textarea" spellcheck="false" placeholder="@article{...} or TY  - JOUR ..."></textarea>
+</div>
+<div id="ref-error" class="wb-alert" role="alert" hidden></div>
+
+<div class="wb-row">
+<button type="button" id="btn-run-ref-local" class="wb-btn wb-btn--primary">Run Local Hygiene Check (0 Network)</button>
+<button type="button" id="btn-clear-refs" class="wb-btn">Clear References</button>
+</div>
+
+<div class="wb-card wb-mt">
+<h3>Optional Online Crossref DOI &amp; Retraction Lookup (Opt-In Only)</h3>
+<p>Disabled by default. Checking this box and clicking Verify sends <strong>only normalized DOIs</strong> to <code>api.crossref.org</code> and logs every request in the Network Ledger. Manuscript text and titles are never sent.</p>
+<label class="wb-check-label"><input type="checkbox" id="optin-crossref"> I opt in to send normalized DOIs only to <code>api.crossref.org</code> for retraction/DOI lookup.</label>
+<div class="wb-row">
+<button type="button" id="btn-verify-crossref" class="wb-btn" disabled>Verify Valid DOIs via Crossref</button>
+<button type="button" id="btn-retry-failed" class="wb-btn" hidden>Retry failed only</button>
+<button type="button" id="btn-clear-doi-cache" class="wb-btn">Clear DOI Cache</button>
+</div>
+</div>
+
+<p id="ref-status" class="wb-mt-sm" role="status" aria-live="polite"></p>
+<div id="ref-summary-cards" class="wb-cards"></div>
+<div id="ref-identifier-box" class="wb-hint" hidden></div>
+<div id="ref-list" class="wb-cards"></div>
+
+<div class="wb-step-footer">
+<button type="button" class="wb-btn" data-goto-step="1">&larr; Back to Step 1</button>
+<button type="button" class="wb-btn wb-btn--primary" data-goto-step="3">Continue to Step 3: Figures &rarr;</button>
+</div>
+</section>
+
+<section id="step-panel-3" class="wb-panel" aria-labelledby="step-heading-3" hidden>
+<h2 id="step-heading-3" tabindex="-1">Step 3 — Figure Print-Spec, DPI &amp; Confidentiality Preflight</h2>
+<p>Upload 1–10 local PNG, JPEG, or WebP figures (max 25 MB, 12,000 px per edge, 80 MP). Choose width and DPI for a local preview. Presets are illustrative. Consult Step 1 publisher evidence for journal-specific requirements.</p>
+
+<div class="wb-grid-3">
+<div class="wb-field">
+<label for="fig-col-preset">Column width preset (mm)</label>
+<select id="fig-col-preset" class="wb-select">
+<option value="85">85 mm (illustrative)</option>
+<option value="120">120 mm (illustrative)</option>
+<option value="170">170 mm (illustrative)</option>
+<option value="180" selected>180 mm (illustrative)</option>
+<option value="custom">Custom width (mm)</option>
+</select>
+</div>
+<div class="wb-field">
+<label for="fig-col-mm">Active print width (mm)</label>
+<input id="fig-col-mm" class="wb-input" type="number" min="20" max="400" step="1" value="180">
+</div>
+<div class="wb-field">
+<label for="fig-dpi">Target resolution (DPI)</label>
+<select id="fig-dpi" class="wb-select">
+<option value="300" selected>300 DPI (preview)</option>
+<option value="600">600 DPI (preview)</option>
+</select>
+</div>
+</div>
+
+<div class="wb-grid-2">
+<div class="wb-field">
+<label for="fig-export-format">Clean export format (EXIF scrubbed)</label>
+<select id="fig-export-format" class="wb-select">
+<option value="image/png">PNG (embeds true pHYs DPI chunk)</option>
+<option value="image/jpeg">JPEG (embeds true JFIF DPI header)</option>
+</select>
+</div>
+<div class="wb-field">
+<label for="fig-jpeg-quality">JPEG export quality: <output id="fig-quality-out" for="fig-jpeg-quality">0.92</output></label>
+<input id="fig-jpeg-quality" aria-label="JPEG export quality" type="range" min="0.6" max="1" step="0.02" value="0.92">
+</div>
+</div>
+
+<div class="wb-field">
+<label for="fig-upload">Add local figure images (PNG, JPEG, WebP — max 10 files)</label>
+<input id="fig-upload" class="wb-input" type="file" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" multiple>
+</div>
+<div id="fig-error" class="wb-alert" role="alert" hidden></div>
+<p id="fig-status" role="status" aria-live="polite"></p>
+<div id="fig-list" class="wb-cards"></div>
+
+<div class="wb-step-footer">
+<button type="button" class="wb-btn" data-goto-step="2">&larr; Back to Step 2</button>
+<button type="button" class="wb-btn wb-btn--primary" data-goto-step="4">Continue to Step 4: Dossier &rarr;</button>
+</div>
+</section>
+
+<section id="step-panel-4" class="wb-panel" aria-labelledby="step-heading-4" hidden>
+<h2 id="step-heading-4" tabindex="-1">Step 4 — Unified Readiness &amp; Transfer Dossier</h2>
+<p>Every item below carries an explicit verification state: <strong>Checked — No Issues Found</strong>, <strong>Action Needed</strong>, or <strong>Not Run / Unverified</strong>. This workbench never claims a manuscript is “100% Ready”.</p>
+
+<div class="wb-row wb-no-print wb-mb-sm">
+<button type="button" id="filter-dossier-all" class="wb-btn wb-btn--primary" aria-pressed="true">Show All Items</button>
+<button type="button" id="filter-dossier-actions" class="wb-btn" aria-pressed="false">Actions Needed Only</button>
+</div>
+
+<div id="dossier-meta" class="wb-hint" aria-live="polite"></div>
+<div id="dossier-items" class="wb-cards"></div>
+
+<div class="wb-row wb-no-print wb-mt">
+<button type="button" id="btn-export-json" class="wb-btn wb-btn--primary">Export JSON Evidence Bundle</button>
+<button type="button" id="btn-export-csv" class="wb-btn">Export CSV Action Checklist</button>
+<button type="button" id="btn-export-md" class="wb-btn">Export Markdown Co-Author Summary</button>
+<button type="button" id="btn-print-dossier" class="wb-btn">Print / Save PDF</button>
+</div>
+<p id="export-status" role="status" aria-live="polite"></p>
+
+<section class="wb-limitations" aria-labelledby="limits-heading">
+<h3 id="limits-heading">Methods, Data Source Dates &amp; Explicit Limitations</h3>
+<p>Rulepack snapshot date: <strong>2026-12-15</strong> (36 curated plant/life-science &amp; multidisciplinary journals). Crossref DOI requests attempted this session: <strong id="limits-net-count">0</strong>.</p>
+<ul id="limitations-list"></ul>
+</section>
+
+<div class="wb-step-footer wb-no-print">
+<button type="button" class="wb-btn" data-goto-step="3">&larr; Back to Step 3</button>
+<button type="button" id="btn-open-reset-4" class="wb-btn wb-btn--danger">Reset Session &amp; Wipe Local Data</button>
+</div>
+</section>
+
+</div>
+
+<aside class="wb-rail" aria-label="Session summary and privacy rail">
+<h2>Session Summary</h2>
+<ul class="wb-rail-list">
+<li class="wb-rail-item"><strong>Privacy &amp; Egress</strong><span id="rail-privacy">Files stay in your browser. No Crossref DOI requests attempted.</span></li>
+<li class="wb-rail-item"><strong>Primary Target (#1)</strong><span id="rail-primary">Not selected</span></li>
+<li class="wb-rail-item"><strong>Transfer Backup (#2)</strong><span id="rail-backup">Not selected</span></li>
+<li class="wb-rail-item"><strong>References (Step 2)</strong><span id="rail-refs">Not run yet</span></li>
+<li class="wb-rail-item"><strong>Figures (Step 3)</strong><span id="rail-figs">0 figures loaded</span></li>
+<li class="wb-rail-item"><strong>Active Print Spec</strong><span id="rail-spec">180 mm @ 300 DPI</span></li>
+</ul>
+<div class="wb-rail-actions">
+<button type="button" id="btn-rail-switch" class="wb-btn wb-btn--primary" hidden>Switch to Backup (#2)</button>
+<button type="button" id="btn-save-draft" class="wb-btn">Save Local Draft (Text Only)</button>
+<button type="button" id="btn-open-reset" class="wb-btn wb-btn--danger">Reset Session &amp; Wipe Local Data</button>
+</div>
+<p id="rail-status" class="wb-rail-note" role="status" aria-live="polite"></p>
+</aside>
+</div>
+</main>
+
+<div id="reset-modal-backdrop" class="wb-modal-backdrop" hidden>
+<div id="reset-modal" class="wb-modal" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title" aria-describedby="reset-modal-desc">
+<h2 id="reset-modal-title">Reset Session &amp; Wipe Local Data?</h2>
+<p id="reset-modal-desc">This clears your manuscript text, selected journals, parsed references, uploaded figure previews, cached DOI lookups, local draft storage, and clears the session ledger. Crossref may retain DOIs from prior requests.</p>
+<div class="wb-row wb-modal-actions">
+<button type="button" id="btn-cancel-reset" class="wb-btn">Cancel</button>
+<button type="button" id="btn-confirm-reset" class="wb-btn wb-btn--danger">Wipe &amp; Reset Now</button>
+</div>
+</div>
+</div>
+
+<footer>
+<div class="wb-wrap">
+<p>Local file processing · Optional Crossref DOI lookup · <a href="/tools/">All tools</a> · <a href="/tools/privacy-and-sources/">Privacy and sources</a> · <a href="/credits/">Credits and data sources</a></p>
+</div>
+</footer>
+
+<script src="/tools/_shared/vendor/qrcode-generator/1.4.4/qrcode.js?v=33"></script>
+<script type="module" src="/tools/_shared/js/share.js?v=33"></script>
+<script type="module" src="app.js?v=33"></script>
+</body>
+</html>

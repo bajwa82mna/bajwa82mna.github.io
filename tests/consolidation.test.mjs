@@ -21,8 +21,8 @@ test('retired tool URLs are noindex full mounts with the shared redirect gate', 
   for (const [slug, target] of retired) {
     const html = read(`tools/${slug}/index.html`);
     assert.match(html, /name="robots" content="noindex,follow"/);
-    assert.match(html, /legacy-redirect\.js\?v=30/);
-    assert.match(html, /app\.js\?v=30/);
+    assert.match(html, /legacy-redirect\.js\?v=33/);
+    assert.match(html, /app\.js\?v=33/);
     assert.ok(target);
   }
 });
@@ -110,7 +110,7 @@ test('Publishing Toolkit exposes both retained workflows and links journal ident
 test('directory and sitemap expose the final tools', () => {
   const directory = read('tools/index.html');
   const sitemap = read('sitemap.xml');
-  const finalSlugs = ['journal-hub','publishing-toolkit','plant-lab-calculators','descriptive-statistics','journal-figure-resizer','variant-toolkit'];
+  const finalSlugs = ['submission-workbench','journal-hub','publishing-toolkit','plant-lab-calculators','descriptive-statistics','journal-figure-resizer','variant-toolkit'];
   for (const slug of finalSlugs) {
     assert.match(directory,new RegExp(`href=["']${slug}/`));
     assert.ok(sitemap.includes(`https://smbajwa.com/tools/${slug}/`), slug);

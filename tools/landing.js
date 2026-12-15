@@ -1,4 +1,4 @@
-import {catalogue} from './_shared/js/catalogue.js';
+import {catalogue} from './_shared/js/catalogue.js?v=33';
 
 export const CATEGORY_IDS=['journals-publishing','plant-sequence','statistics-figures','genomics'];
 export const normalizeQuery=value=>String(value??'').trim().slice(0,80);
@@ -29,9 +29,16 @@ function init(){
   function updateUrl(){const next=new URLSearchParams();if(query)next.set('q',query);if(category!=='all')next.set('cat',category);history.replaceState(null,'',`${location.pathname}${next.size?`?${next}`:''}`)}
   function renderPins(){
     pinnedList.replaceChildren();
-    for(const slug of pins){const tool=catalogue.find(item=>item.slug===slug);const link=document.createElement('a');link.href=tool.href;link.textContent=tool.title;pinnedList.append(link)}
+    for(const slug of pins){const tool=catalogue.find(item=>item.slug===slug);if(!tool)continue;const link=document.createElement('a');link.href=tool.href;link.textContent=tool.title;pinnedList.append(link)}
     pinnedSection.hidden=pins.length===0;
-    for(const [slug,card] of cards){const button=card.querySelector('[data-pin]');const pinned=pins.includes(slug);button.setAttribute('aria-pressed',String(pinned));button.textContent=pinned?'Pinned':'Pin'}
+    for(const [slug,card] of cards){
+      const tool=catalogue.find(item=>item.slug===slug);
+      const button=card.querySelector('[data-pin]');
+      const pinned=pins.includes(slug);
+      button.setAttribute('aria-pressed',String(pinned));
+      button.textContent=pinned?'Pinned':'Pin';
+      if(tool)button.setAttribute('aria-label',`${pinned?'Unpin':'Pin'} ${tool.title}`);
+    }
   }
   function render(){const visible=filterTools(catalogue,query,category),slugs=new Set(visible.map(tool=>tool.slug));for(const [slug,card] of cards)card.hidden=!slugs.has(slug);count.textContent=`${visible.length} of ${catalogue.length} tools`;empty.hidden=visible.length!==0;for(const button of buttons)button.setAttribute('aria-pressed',String(button.dataset.category===category));updateUrl()}
   search.addEventListener('input',()=>{query=normalizeQuery(search.value);render()});

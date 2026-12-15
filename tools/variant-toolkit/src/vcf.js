@@ -33,7 +33,7 @@ export function summarizeVcf(text,options){
     if(r.alts.length>1) out.multiallelic++;
     for(const alt of r.alts){
       out.alleles++;
-      if(r.ref.length===1&&alt.length===1){out.snps++;if(transitions.has(r.ref+alt))out.transitions++;else out.transversions++;}
+      if(r.ref.length===1&&alt.length===1&&/^[ACGT]$/.test(r.ref)&&/^[ACGT]$/.test(alt)&&r.ref!==alt){out.snps++;if(transitions.has(r.ref+alt))out.transitions++;else out.transversions++;}
       else if(r.ref.length!==alt.length) out.indels++;
       else out.other++;
     }

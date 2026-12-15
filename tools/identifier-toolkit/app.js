@@ -1,13 +1,13 @@
-import { detectIdentifiers } from './src/detect.js?v=30';
-import { buildLookupUrls } from './src/lookup.js?v=30';
-import { crossrefToCsl, openAlexToCsl, compareMetadata } from './src/format.js?v=30';
-import { exportRecords, identifierSummaryRecords } from './src/export.js?v=30';
-import { createLocalCache } from '../_shared/js/cache.js?v=30';
-import { provenanceRecord, renderProvenance } from '../_shared/js/provenance.js?v=30';
-import { confirmLookup } from '../_shared/js/privacy.js?v=30';
-import { copyText, downloadText } from '../_shared/js/download.js?v=30';
-import { safeTextElement } from '../_shared/js/dom.js?v=30';
-import { safeUrl } from '../_shared/js/safe-link.js?v=30';
+import { detectIdentifiers } from './src/detect.js?v=33';
+import { buildLookupUrls } from './src/lookup.js?v=33';
+import { crossrefToCsl, openAlexToCsl, compareMetadata } from './src/format.js?v=33';
+import { exportRecords, identifierSummaryRecords } from './src/export.js?v=33';
+import { createLocalCache } from '../_shared/js/cache.js?v=33';
+import { provenanceRecord, renderProvenance } from '../_shared/js/provenance.js?v=33';
+import { confirmLookup } from '../_shared/js/privacy.js?v=33';
+import { copyText, downloadText } from '../_shared/js/download.js?v=33';
+import { safeTextElement } from '../_shared/js/dom.js?v=33';
+import { safeUrl } from '../_shared/js/safe-link.js?v=33';
 
 const $ = id => document.getElementById(id);
 const state = { items: [], records: [] };
@@ -140,3 +140,4 @@ $('clear-cache').addEventListener('click', () => { cache.clear(); setStatus('Loo
 $('copy-all').addEventListener('click', async () => { try { await copyText(renderedExport()); setStatus('Export copied to the clipboard.'); } catch (error) { setStatus(error.message); } });
 $('download-all').addEventListener('click', () => { const format = $('export-format').value, extension = { json: 'json', csv: 'csv', bibtex: 'bib', ris: 'ris' }[format] || 'txt'; downloadText(`identifier-toolkit-export.${extension}`, renderedExport(), format === 'json' ? 'application/json' : format === 'csv' ? 'text/csv' : 'text/plain'); setStatus('Export downloaded.'); });
 updateActions();
+if (new URLSearchParams(location.search).get('example') === '1') $('example').click();

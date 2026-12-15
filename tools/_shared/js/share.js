@@ -1,13 +1,24 @@
-import {safeUrl} from './safe-link.js?v=30';
-import {safeTextElement} from './dom.js?v=30';
+import {safeUrl} from './safe-link.js?v=33';
+import {safeTextElement} from './dom.js?v=33';
 
 const SITE_HOST='smbajwa.com';
-const APPROVED_MODES=new Map([['/tools/journal-hub/',new Set(['check','apc','match','timing','trends'])],['/tools/publishing-toolkit/',new Set(['references','identifiers'])]]);
+const APPROVED_MODES=new Map([
+  ['/tools/journal-hub/',new Set(['find','match','compare','trends','check','apc','timing'])],
+  ['/tools/publishing-toolkit/',new Set(['references','identifiers'])],
+]);
+const APPROVED_TABS=new Map([
+  ['/tools/plant-lab-calculators/',new Set(['dilution','molarity','qpcr','sequence'])],
+  ['/tools/variant-toolkit/',new Set(['checker','predictor','guide'])],
+]);
+const APPROVED_STEPS=new Map([
+  ['/tools/submission-workbench/',new Set(['1','2','3','4'])],
+]);
 const APPROVED=new Map([
   ['/', ['Shoaib Munir, Plant Molecular Biology','Plant molecular biology research and free, open tools for students and researchers — smbajwa.com']],
-  ['/tools/', ['Open research tools','Six free, open tools for students and researchers — smbajwa.com']],
+  ['/tools/', ['Open research tools','Seven free, open tools for students and researchers — smbajwa.com']],
   ['/privacy.html', ['Privacy Policy, Shoaib Munir','Privacy information for smbajwa.com and its browser-based research tools.']],
   ['/credits/', ['Credits and data sources','Credits, open-data sources and software licences for smbajwa.com research tools']],
+  ['/tools/submission-workbench/', ['Submission & Transfer Workbench','Confidential browser-local manuscript submission and journal-transfer readiness workbench — smbajwa.com']],
   ['/tools/plant-lab-calculators/', ['Plant Lab Toolkit','Free, open tool for students and researchers: Plant Lab Toolkit — smbajwa.com']],
   ['/tools/descriptive-statistics/', ['Descriptive Statistics','Free, open tool for students and researchers: Descriptive Statistics — smbajwa.com']],
   ['/tools/journal-figure-resizer/', ['Journal Figure Resizer','Free, open tool for students and researchers: Journal Figure Resizer — smbajwa.com']],
@@ -15,6 +26,7 @@ const APPROVED=new Map([
   ['/tools/publishing-toolkit/', ['Publishing Toolkit','Free, open reference and identifier toolkit — smbajwa.com']],
   ['/tools/variant-toolkit/', ['Variant Toolkit','Free browser-local VCF checks and plant variant learning tools — smbajwa.com']]
 ]);
+const LEGACY_TOOLS_COPY=new Set(['Six free, open tools for students and researchers — smbajwa.com']);
 
 export function validateShareData(input={}){
   let url;try{url=new URL(safeUrl(String(input.url||''))||'')}catch{throw new TypeError('Share URL must be an smbajwa.com HTTPS URL')}
@@ -22,15 +34,35 @@ export function validateShareData(input={}){
   url.hash='';
   const journal=input.journal;
   if(url.pathname==='/tools/journal-hub/'&&url.searchParams.has('q')){
-    const title=String(journal?.title||''),issns=Array.isArray(journal?.issns)?journal.issns.map(String):[];
-    if(!title||url.searchParams.size!==1||url.searchParams.get('q')!==title||(!issns.length&&!title))throw new TypeError('Journal deep link must match a fixed dataset journal');
-    const expectedTitle=`${title} — Journal Hub`,expectedText=`Journal profile: ${title} — Journal Hub, smbajwa.com`;
-    if(input.title!==expectedTitle||input.text!==expectedText)throw new TypeError('Share title and text must be approved share copy');
+    const mode=url.searchParams.get('mode');
+    const allowedModes=APPROVED_MODES.get(url.pathname);
+    if(journal){
+      const title=String(journal?.title||''),issns=Array.isArray(journal?.issns)?journal.issns.map(String):[];
+      const validParams=url.searchParams.size===1||(url.searchParams.size===2&&allowedModes?.has(mode));
+      if(!title||!validParams||url.searchParams.get('q')!==title||(!issns.length&&!title))throw new TypeError('Journal deep link must match a fixed dataset journal');
+      const expectedTitle=`${title} — Journal Hub`,expectedText=`Journal profile: ${title} — Journal Hub, smbajwa.com`;
+      if(input.title!==expectedTitle||input.text!==expectedText)throw new TypeError('Share title and text must be approved share copy');
+    }else{
+      const safeQ=sanitizeJournalQuery(url.searchParams.get('q')||'');
+      const kept=new URLSearchParams();
+      if(mode&&allowedModes?.has(mode))kept.set('mode',mode);
+      if(safeQ&&mode!=='match')kept.set('q',safeQ);
+      url.search=kept.size?`?${kept}`:'';
+      const [title,text]=APPROVED.get(url.pathname);
+      if(input.title!==title||input.text!==text)throw new TypeError('Share title and text must be approved share copy');
+    }
   }else{
-    const mode=url.searchParams.get('mode'),allowed=APPROVED_MODES.get(url.pathname);
-    if(!allowed?.has(mode)||url.searchParams.size!==1)url.search='';
+    const mode=url.searchParams.get('mode'),allowedModes=APPROVED_MODES.get(url.pathname);
+    const tab=url.searchParams.get('tab'),allowedTabs=APPROVED_TABS.get(url.pathname);
+    const step=url.searchParams.get('step'),allowedSteps=APPROVED_STEPS.get(url.pathname);
+    const kept=new URLSearchParams();
+    if(mode&&allowedModes?.has(mode))kept.set('mode',mode);
+    if(tab&&allowedTabs?.has(tab))kept.set('tab',tab);
+    if(step&&allowedSteps?.has(step))kept.set('step',step);
+    url.search=kept.size?`?${kept}`:'';
     const [title,text]=APPROVED.get(url.pathname);
-    if(input.title!==title||input.text!==text)throw new TypeError('Share title and text must be approved share copy');
+    const textOk=input.text===text||(url.pathname==='/tools/'&&LEGACY_TOOLS_COPY.has(input.text));
+    if(input.title!==title||!textOk)throw new TypeError('Share title and text must be approved share copy');
   }
   return url;
 }
@@ -94,4 +126,34 @@ export function openShare(input,trigger){
 }
 export function closeShare(){if(!dialog)return;dialog.hidden=true;document.body.classList.remove('share-open');lastTrigger?.focus()}
 
-if(typeof document!=='undefined')document.addEventListener('click',event=>{const trigger=event.target.closest('[data-share]');if(!trigger)return;event.preventDefault();openShare({url:trigger.dataset.shareUrl,title:trigger.dataset.shareTitle,text:trigger.dataset.shareText,citation:trigger.dataset.shareCitation,summary:trigger.dataset.shareSummary},trigger)});
+const MAX_JOURNAL_Q_LEN=120;
+const MAX_JOURNAL_Q_WORDS=14;
+export function sanitizeJournalQuery(raw){
+  if(typeof raw!=='string')return '';
+  if(/[\r\n\t<>`{}\\|]/.test(raw))return '';
+  const cleaned=raw.replace(/\s+/g,' ').trim();
+  if(!cleaned||cleaned.length>MAX_JOURNAL_Q_LEN)return '';
+  if(cleaned.split(' ').length>MAX_JOURNAL_Q_WORDS)return '';
+  if(/(?:https?:\/\/|mailto:|javascript:|10\.\d{4,9}\/)/i.test(cleaned))return '';
+  if(!/^[A-Za-z0-9][A-Za-z0-9 &.,:'()/\-–—+]*$/.test(cleaned))return '';
+  return cleaned;
+}
+
+export function liveSafeShareUrl(baseHref,loc=typeof location!=='undefined'?location:null){
+  try{
+    const base=new URL(baseHref);
+    if(!loc||loc.pathname!==base.pathname)return base.href;
+    const live=new URLSearchParams(loc.search||'');
+    const mode=live.get('mode'),tab=live.get('tab'),step=live.get('step');
+    if(mode&&APPROVED_MODES.get(base.pathname)?.has(mode))base.searchParams.set('mode',mode);
+    if(tab&&APPROVED_TABS.get(base.pathname)?.has(tab))base.searchParams.set('tab',tab);
+    if(step&&APPROVED_STEPS.get(base.pathname)?.has(step))base.searchParams.set('step',step);
+    if(base.pathname==='/tools/journal-hub/'){
+      const q=sanitizeJournalQuery(live.get('q')||'');
+      if(q&&mode!=='match')base.searchParams.set('q',q);
+    }
+    return base.href;
+  }catch{return baseHref}
+}
+
+if(typeof document!=='undefined')document.addEventListener('click',event=>{const trigger=event.target.closest('[data-share]');if(!trigger)return;event.preventDefault();openShare({url:liveSafeShareUrl(trigger.dataset.shareUrl),title:trigger.dataset.shareTitle,text:trigger.dataset.shareText,citation:trigger.dataset.shareCitation,summary:trigger.dataset.shareSummary},trigger)});

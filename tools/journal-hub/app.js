@@ -5,17 +5,30 @@ let hasSelection = false;
 
 window.EmbedBridge.mountFrames(mounts);
 
-let exampleRequested = new URLSearchParams(location.search).get('example') === '1';
+const initialParams = new URLSearchParams(location.search);
+const initialMode = initialParams.get('mode') || 'find';
+let exampleRequested = initialParams.get('example') === '1';
+const exampleTargetTool = {
+  timing: 'journal-timing',
+  apc: 'oa-apc-explorer',
+  find: 'oa-apc-explorer',
+  match: 'abstract-journal-matcher',
+  trends: 'emerging-journals-2026',
+  check: 'journal-trust-profile',
+}[initialMode] || 'oa-apc-explorer';
 
-function withQuery(source, query) {
+function withQuery(source, query, tool = '') {
   const url = new URL(source, location.href);
   if (query) url.searchParams.set('q', query);
-  if (exampleRequested && !query) { url.searchParams.set('example', '1'); exampleRequested = false; }
+  if (exampleRequested && !query && (!tool || tool === exampleTargetTool)) {
+    url.searchParams.set('example', '1');
+    exampleRequested = false;
+  }
   return `${url.pathname}${url.search}`;
 }
 
 function loadMount(frame, query = '') {
-  if (!frame.getAttribute('src')) frame.src = withQuery(frame.dataset.src, query);
+  if (!frame.getAttribute('src')) frame.src = withQuery(frame.dataset.src, query, frame.dataset.tool || '');
 }
 
 function showComparisonFrames() {
@@ -62,7 +75,7 @@ function selectJournal(query) {
   document.getElementById('compare-selection').hidden = false;
   document.getElementById('selected-journal').textContent = `Combined evidence for ${journal}`;
   mounts.filter(frame => compareTools.includes(frame.dataset.tool)).forEach(frame => {
-    frame.src = withQuery(frame.dataset.src, journal);
+    frame.src = withQuery(frame.dataset.src, journal, frame.dataset.tool || '');
   });
   const url = new URL(location.href);
   url.searchParams.set('q', journal);
@@ -97,8 +110,13 @@ function focusFindSearch() {
 function bridge(frame) {
   try {
     const doc = frame.contentDocument;
+    if (!doc || doc.documentElement?.dataset.hubBridged === '1') return;
+    if (doc.documentElement) doc.documentElement.dataset.hubBridged = '1';
     doc.addEventListener('click', event => {
+      if (event.defaultPrevented) return;
+      if (event.target.closest('button, a, input, select, textarea, summary, label, details, [role="button"], #compareSection, .compare-section, .detail-panel, .share-dialog, .card-actions')) return;
       const item = event.target.closest('[data-journal],[data-title],tr,.journal-card,.result-card');
+      if (!item || item.closest('#compareSection, thead, tfoot')) return;
       const query = item?.dataset.journal || item?.dataset.title || item?.querySelector?.('h2,h3,td')?.textContent;
       if (query) selectJournal(query);
     });
@@ -120,8 +138,8 @@ document.querySelector('.tabs').addEventListener('keydown', event => {
   activate(tabs[next].dataset.mode, {focus: true});
 });
 
-const params = new URLSearchParams(location.search);
-const mode = params.get('mode') || 'find';
+const params = initialParams;
+const mode = initialMode;
 const visibleMode = ['apc', 'timing'].includes(mode) ? 'find' : mode;
 activate(visibleMode, {update: false});
 const initial = params.get('q') || params.get('journal');
@@ -135,7 +153,7 @@ if (initial) {
   }[mode];
   if (modeMount) {
     const frame = document.querySelector(modeMount);
-    frame.src = withQuery(frame.dataset.src, initial);
+    frame.src = withQuery(frame.dataset.src, initial, frame.dataset.tool || '');
   } else selectJournal(initial);
 }
 

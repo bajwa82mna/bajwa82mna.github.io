@@ -22,7 +22,8 @@ test('metadata link renderers reuse the shared URL gate', () => {
     'tools/oa-apc-explorer/app.js',
     'tools/abstract-journal-matcher/app.js',
     'tools/identifier-toolkit/app.js',
-    'tools/reference-checker/app.js'
+    'tools/reference-checker/app.js',
+    'tools/submission-workbench/app.js'
   ]) assert.match(fs.readFileSync(path.join(root, file), 'utf8'), /safe-link\.js/);
 });
 
@@ -46,7 +47,7 @@ test('top-level pages use site-only CSPs without inline scripts', () => {
 });
 
 const renderedTools = [
-  'journal-hub','publishing-toolkit','plant-lab-calculators','descriptive-statistics','journal-figure-resizer',
+  'submission-workbench','journal-hub','publishing-toolkit','plant-lab-calculators','descriptive-statistics','journal-figure-resizer',
   'abstract-journal-matcher','emerging-journals-2026','journal-timing','journal-trust-profile',
   'oa-apc-explorer','reference-checker','identifier-toolkit','variant-toolkit'
 ];

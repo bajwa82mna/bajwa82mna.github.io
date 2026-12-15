@@ -1,3 +1,4 @@
+(() => {
 const routes = {
   '/tools/journal-trust-profile/': {to: '/tools/journal-hub/', fixed: {mode: 'check'}},
   '/tools/oa-apc-explorer/': {to: '/tools/journal-hub/', fixed: {mode: 'apc'}},
@@ -11,10 +12,13 @@ const routes = {
   '/tools/reverse-complement/': {to: '/tools/plant-lab-calculators/', fixed: {tab: 'sequence'}},
 };
 const SAFE_PARAMS = ['q', 'journal', 'example'];
+const EXTRA_SAFE_PARAMS = ['mode', 'tab', 'cat', 'quartile', 'sort'];
+const SAFE_TOKEN = /^[a-zA-Z0-9 _-]{1,64}$/;
 
 const source = new URL(location.href);
 if (source.searchParams.get('embed') !== '1') {
-  const route = routes[source.pathname];
+  const normalizedPath = source.pathname.replace(/\/index\.html$/i, '/').replace(/\/?$/, '/');
+  const route = routes[normalizedPath];
   if (route) {
     const target = new URL(route.to, location.origin);
     for (const [name, value] of Object.entries(route.fixed)) target.searchParams.set(name, value);
@@ -22,6 +26,13 @@ if (source.searchParams.get('embed') !== '1') {
       const value = source.searchParams.get(name);
       if (value !== null && (name !== 'example' || value === '1')) target.searchParams.set(name, value);
     }
+    for (const name of EXTRA_SAFE_PARAMS) {
+      if (target.searchParams.has(name)) continue;
+      const value = source.searchParams.get(name);
+      if (value !== null && SAFE_TOKEN.test(value)) target.searchParams.set(name, value);
+    }
+    if (source.hash) target.hash = source.hash;
     location.replace(`${target.pathname}${target.search}${target.hash}`);
   }
 }
+})();
