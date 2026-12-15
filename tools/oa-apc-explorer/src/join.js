@@ -1,4 +1,4 @@
-import { cleanIssn } from './normalize.js?v=30';
+import { cleanIssn } from './normalize.js?v=33';
 
 export function joinByIssn(journals, sources) {
   const index = new Map();

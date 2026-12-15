@@ -13,6 +13,7 @@ const tools = {
   'abstract-journal-matcher': 'app.js',
   'emerging-journals-2026': 'app.js',
   'plant-lab-calculators': 'app.js',
+  'submission-workbench': 'app.js',
 };
 
 for (const [tool, entry] of Object.entries(tools)) {

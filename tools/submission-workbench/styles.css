@@ -1,0 +1,99 @@
+.wb-wrap{width:min(100%,76rem);margin:0 auto;padding:0 1.25rem}
+.wb-privacy-bar{position:sticky;top:3.45rem;z-index:30;background:var(--card);border-bottom:1px solid var(--line);padding:.6rem 0}
+.wb-privacy-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.65rem}
+.wb-privacy-badge{display:inline-flex;align-items:center;gap:.45rem;padding:.35rem .8rem;border-radius:999px;background:var(--soft);border:1px solid var(--accent);color:var(--accent);font:700 .875rem/1.3 var(--ui-font)}
+.wb-privacy-dot{width:.6rem;height:.6rem;border-radius:50%;background:var(--accent);flex:none}
+.wb-bar-actions{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.wb-demo-banner{margin:1rem 0 0;padding:.85rem 1rem;border-radius:12px;border:2px solid var(--accent2);background:var(--soft);color:var(--fg);font:600 .9375rem/1.45 var(--ui-font);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem}
+.wb-demo-banner[hidden]{display:none}
+.wb-ledger-drawer{margin:1rem 0 0;padding:1rem;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+.wb-ledger-drawer[hidden]{display:none}
+.wb-stepper{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.55rem;margin:1.25rem 0}
+.wb-step-btn{display:flex;flex-direction:column;align-items:flex-start;gap:.15rem;min-height:54px;padding:.65rem .8rem;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);text-align:left;cursor:pointer;font:600 .875rem/1.3 var(--ui-font)}
+.wb-step-btn[aria-current="step"]{border-color:var(--accent);background:var(--accent);color:var(--bg)}
+.wb-step-num{font-size:.8125rem;opacity:.88;text-transform:uppercase;letter-spacing:.05em}
+.wb-layout{display:grid;grid-template-columns:minmax(0,1fr) 20rem;gap:1.5rem;align-items:start;padding-bottom:2rem}
+.wb-main-col{min-width:0}
+.wb-panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.35rem;overflow-wrap:anywhere}
+.wb-panel[hidden]{display:none}
+.wb-panel h2{margin:0 0 .45rem;font-size:1.45rem;line-height:1.25}
+.wb-panel h2:focus{outline:3px solid var(--accent2);outline-offset:4px;border-radius:6px}
+.wb-rail{position:sticky;top:7.2rem;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.15rem;min-width:0;overflow-wrap:anywhere}
+.wb-rail h2{margin:0 0 .65rem;font-size:1.1rem}
+.wb-rail-list{margin:0;padding:0;list-style:none;display:grid;gap:.65rem}
+.wb-rail-item{padding:.65rem .75rem;border-radius:10px;background:var(--soft);border:1px solid var(--line);font-size:.875rem}
+.wb-rail-item strong{display:block;font-size:.8125rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:.15rem}
+.wb-rail-actions{display:grid;gap:.5rem;margin-top:1rem}
+.wb-btn{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;min-height:44px;padding:.5rem .9rem;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:600 .875rem/1.25 var(--ui-font);cursor:pointer;text-decoration:none}
+.wb-btn:hover{border-color:var(--accent)}
+.wb-btn:disabled{opacity:.55;cursor:not-allowed}
+.wb-btn--primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.wb-btn--danger{border-color:var(--accent2);color:var(--accent2)}
+.wb-btn:focus-visible,.wb-step-btn:focus-visible,.wb-input:focus-visible,.wb-select:focus-visible,.wb-textarea:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+.wb-field{display:grid;gap:.35rem;margin-bottom:.9rem}
+.wb-field label{font:600 .875rem/1.3 var(--ui-font)}
+.wb-input,.wb-select,.wb-textarea{width:100%;min-height:44px;padding:.55rem .75rem;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:400 .9375rem/1.45 var(--ui-font)}
+.wb-textarea{min-height:7.5rem;resize:vertical}
+.wb-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}
+.wb-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem}
+.wb-row{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center}
+.wb-hint{padding:.65rem .85rem;border-radius:10px;background:var(--soft);border-left:4px solid var(--accent);font-size:.875rem;margin:.6rem 0}
+.wb-alert{padding:.75rem .9rem;border-radius:10px;background:var(--soft);border:1px solid var(--accent2);border-left:4px solid var(--accent2);font-size:.875rem;margin:.6rem 0}
+.wb-alert[hidden],.wb-hint[hidden]{display:none}
+.wb-status-pill{display:inline-flex;align-items:center;padding:.2rem .6rem;border-radius:999px;font:700 .8125rem/1.3 var(--ui-font);border:1px solid var(--line);background:var(--soft);color:var(--fg)}
+.wb-status-pill--ok{border-color:var(--accent);color:var(--accent)}
+.wb-status-pill--action{border-color:var(--accent2);color:var(--accent2)}
+.wb-status-pill--notrun{color:var(--muted)}
+.wb-compare-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;margin:1rem 0}
+.wb-journal-slot{padding:1rem;border-radius:12px;border:1px solid var(--line);background:var(--soft);min-width:0}
+.wb-journal-slot--primary{border-color:var(--accent)}
+.wb-delta-bar{padding:.8rem .95rem;border-radius:12px;border:1px solid var(--line);background:var(--bg);margin:.75rem 0;display:flex;flex-wrap:wrap;gap:.65rem 1.2rem;align-items:center;justify-content:space-between;font-size:.875rem}
+.wb-cards{display:grid;gap:.75rem;margin-top:.85rem}
+.wb-card{padding:.95rem;border-radius:12px;border:1px solid var(--line);background:var(--bg);min-width:0}
+.wb-card-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:.5rem;margin-bottom:.4rem}
+.wb-card-head h3{margin:0;font-size:1.05rem}
+.wb-meta-line{display:flex;flex-wrap:wrap;gap:.35rem .75rem;font-size:.875rem;color:var(--muted);margin:.25rem 0 .5rem}
+.wb-fig-card{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:.9rem;align-items:start}
+.wb-fig-thumb{width:100%;height:auto;max-height:7.5rem;object-fit:contain;border-radius:8px;border:1px solid var(--line);background:var(--soft)}
+.wb-check-label{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;cursor:pointer;font-size:.9375rem}
+.wb-check-label input[type="checkbox"]{width:20px;height:20px;flex:none}
+.wb-table-wrap{overflow-x:auto;margin:.75rem 0}
+.wb-table{width:100%;border-collapse:collapse;font-size:.875rem}
+.wb-table th,.wb-table td{padding:.55rem .65rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.wb-modal-backdrop{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:1rem}
+.wb-modal-backdrop[hidden]{display:none}
+.wb-modal{width:min(100%,30rem);background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:16px;padding:1.35rem}
+.wb-modal h2{margin:0 0 .5rem;font-size:1.25rem}
+.wb-step-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem;margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--line)}
+.wb-limitations{padding:1rem;border-radius:12px;background:var(--soft);border:1px solid var(--line);margin-top:1rem}
+.wb-limitations ul{margin:.4rem 0 0;padding-left:1.2rem}
+.wb-limitations li{margin:.3rem 0;font-size:.875rem}
+
+@media(max-width:60rem){
+  .wb-layout{grid-template-columns:minmax(0,1fr)}
+  .wb-rail{position:static}
+}
+@media(max-width:44rem){
+  .wb-privacy-bar{position:static}
+  .wb-stepper{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wb-compare-pair,.wb-grid-2,.wb-grid-3,.wb-fig-card{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:24rem){
+  .wb-wrap{padding:0 .75rem}
+  .wb-panel,.wb-rail{padding:.95rem}
+  .wb-stepper{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media print{
+  .site-bar,.wb-privacy-bar,.wb-stepper,.wb-rail,.hero-actions,.wb-step-footer,.wb-no-print{display:none!important}
+  .wb-layout{display:block}
+  .wb-panel{border:0;padding:0}
+  #step-panel-4{display:block!important}
+}
+.wb-mt{margin-top:1rem}
+.wb-mt-sm{margin-top:.75rem}
+.wb-mb-sm{margin-bottom:.75rem}
+.wb-field-inline{margin:0;min-width:12rem}
+.wb-align-end{align-self:end}
+.wb-modal-actions{justify-content:flex-end;margin-top:1rem}
+.wb-rail-note{font-size:.875rem;margin:.6rem 0 0;color:var(--muted)}

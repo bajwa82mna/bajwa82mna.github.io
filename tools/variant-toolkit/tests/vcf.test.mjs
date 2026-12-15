@@ -23,3 +23,21 @@ test('requires the VCF column header and rejects oversized text',()=>{
   assert.match(summarizeVcf('1\t1\t.\tA\tT\t.\t.\t.').malformed[0].message,/header/i);
   assert.throws(()=>summarizeVcf('x'.repeat(2*1024*1024+1)),/2 MB/);
 });
+
+test('excludes 1-base N alleles and invariant REF==ALT from SNP and Ts/Tv counts',()=>{
+  const vcf=header
+    +'1\t10\t.\tA\tG\t.\tPASS\t.\n'
+    +'1\t11\t.\tA\tN\t.\tPASS\t.\n'
+    +'1\t12\t.\tN\tC\t.\tPASS\t.\n'
+    +'1\t13\t.\tG\tG\t.\tPASS\t.\n'
+    +'1\t14\t.\tC\tA\t.\tPASS\t.\n';
+  const result=summarizeVcf(vcf);
+  assert.equal(result.valid,true);
+  assert.equal(result.records,5);
+  assert.equal(result.alleles,5);
+  assert.equal(result.snps,2);
+  assert.equal(result.other,3);
+  assert.equal(result.transitions,1);
+  assert.equal(result.transversions,1);
+  assert.equal(result.tsTv,1);
+});

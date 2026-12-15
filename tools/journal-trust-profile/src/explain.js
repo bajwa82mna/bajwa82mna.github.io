@@ -1,5 +1,5 @@
-import { STATUS, claim, sourceEvidence } from './schema.js?v=30';
-import { subjectFit } from './reconcile.js?v=30';
+import { STATUS, claim, sourceEvidence } from './schema.js?v=33';
+import { subjectFit } from './reconcile.js?v=33';
 
 export function buildEvidenceClaims(records, works = []) {
   const doaj = records.find(r => r?.source === 'DOAJ');

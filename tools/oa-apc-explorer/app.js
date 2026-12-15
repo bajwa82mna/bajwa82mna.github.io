@@ -1,15 +1,16 @@
-import Fuse from './third_party/fuse/7.5.0/fuse.min.mjs?v=30';
-import { normalizeJournal } from './src/normalize.js?v=30';
-import { joinByIssn } from './src/join.js?v=30';
-import { filterJournals, sortJournals } from './src/filters.js?v=30';
-import { toggleComparison, comparisonRows, MAX_COMPARE } from './src/compare.js?v=30';
-import { calculateBudget } from './src/budget.js?v=30';
-import { formatMoney } from './src/currency.js?v=30';
-import { toCsv, toJson } from './src/export.js?v=30';
-import { readCache, writeCache, clearCache } from './src/cache.js?v=30';
-import { safeTextElement } from '../_shared/js/dom.js?v=30';
-import { safeUrl } from '../_shared/js/safe-link.js?v=30';
-import { fetchJsonWithRateLimitRetry } from './src/fetch.js?v=30';
+import Fuse from './third_party/fuse/7.5.0/fuse.min.mjs?v=33';
+import { normalizeJournal } from './src/normalize.js?v=33';
+import { joinByIssn } from './src/join.js?v=33';
+import { filterJournals, sortJournals } from './src/filters.js?v=33';
+import { toggleComparison, comparisonRows, MAX_COMPARE } from './src/compare.js?v=33';
+import { calculateBudget } from './src/budget.js?v=33';
+import { formatMoney } from './src/currency.js?v=33';
+import { toCsv, toJson } from './src/export.js?v=33';
+import { readCache, writeCache, clearCache } from './src/cache.js?v=33';
+import { safeTextElement } from '../_shared/js/dom.js?v=33';
+import { safeUrl } from '../_shared/js/safe-link.js?v=33';
+import { fetchJsonWithRateLimitRetry } from './src/fetch.js?v=33';
+import { FALLBACK_JOURNALS } from './src/fallback-seed.js?v=33';
 
 const $ = id => document.getElementById(id);
 const state = {journals: [], compared: [], fuse: null};
@@ -120,4 +121,32 @@ els.budgetForm.addEventListener('submit', event => {
     els.budgetResult.textContent = `Original-currency range: ${formatMoney(budget.low, source)}–${formatMoney(budget.high, source)} (expected ${formatMoney(budget.expected, source)}). At your manual rate: ${formatMoney(budget.converted.low, target)}–${formatMoney(budget.converted.high, target)} (expected ${formatMoney(budget.converted.expected, target)}). This is a planning scenario, not a publisher quote.`;
   } catch (error) { els.budgetResult.textContent = error.message; }
 });
-render();
+function loadLocalSeed(initialQuery = '') {
+  state.journals = FALLBACK_JOURNALS.map(item => ({...item}));
+  state.fuse = new Fuse(state.journals, {keys: ['title','publisher','issns','subjects'], threshold: .4, ignoreLocation: true});
+  if (initialQuery) {
+    els.query.value = initialQuery;
+    els.localQuery.value = initialQuery;
+    const rows = visibleJournals();
+    if (rows.length) {
+      setStatus(`Showing ${rows.length} local verified seed record${rows.length === 1 ? '' : 's'} matching “${initialQuery}”. Click Search DOAJ for live publisher declarations.`);
+    } else {
+      els.localQuery.value = '';
+      setStatus(`No local seed record matched “${initialQuery}”. Showing ${state.journals.length} local seed journals — click Search DOAJ for live DOAJ records.`);
+    }
+  } else {
+    setStatus(`${state.journals.length} local verified seed journals ready offline. Search DOAJ above for live publisher declarations.`);
+  }
+  render();
+}
+
+const initParams = new URLSearchParams(location.search);
+const initQuery = (initParams.get('q') || initParams.get('journal') || '').trim();
+if (initQuery) {
+  loadLocalSeed(initQuery);
+} else if (initParams.get('example') === '1') {
+  els.query.value = 'plant';
+  loadLocalSeed('');
+} else {
+  loadLocalSeed('');
+}

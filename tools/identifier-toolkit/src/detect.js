@@ -1,7 +1,7 @@
-import { validateDoi } from './doi.js?v=30';
-import { validateIssn } from './issn.js?v=30';
-import { validateOrcid } from './orcid.js?v=30';
-import { validateIsbn } from './isbn.js?v=30';
+import { validateDoi } from './doi.js?v=33';
+import { validateIssn } from './issn.js?v=33';
+import { validateOrcid } from './orcid.js?v=33';
+import { validateIsbn } from './isbn.js?v=33';
 
 export function detectIdentifiers(input = '') {
   const text = String(input);

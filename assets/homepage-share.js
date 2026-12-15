@@ -1,5 +1,5 @@
-import {buildShareUrls, createQrMatrix, normalizeShareData} from '/tools/_shared/js/share.js?v=30';
-import {safeTextElement} from '/tools/_shared/js/dom.js?v=30';
+import {buildShareUrls, createQrMatrix, normalizeShareData} from '/tools/_shared/js/share.js?v=33';
+import {safeTextElement} from '/tools/_shared/js/dom.js?v=33';
 
 function button(label,action){const el=safeTextElement(document,'button',label);el.type='button';el.dataset.shareAction=action;return el}
 function drawQr(canvas,url){
@@ -18,7 +18,7 @@ function loadQr(){
   if(!qrLoad){
     qrLoad=new Promise((resolve,reject)=>{
       const script=document.createElement('script');
-      script.src='/tools/_shared/vendor/qrcode-generator/1.4.4/qrcode.js?v=30';
+      script.src='/tools/_shared/vendor/qrcode-generator/1.4.4/qrcode.js?v=33';
       script.onload=resolve;
       script.onerror=()=>{
         script.remove();

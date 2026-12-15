@@ -1,5 +1,5 @@
-import { normalizeText } from './normalize.js?v=30';
-import { similarity } from './compare.js?v=30';
+import { normalizeText } from './normalize.js?v=33';
+import { similarity } from './compare.js?v=33';
 
 export function findDuplicates(records) {
   const groups = [];
