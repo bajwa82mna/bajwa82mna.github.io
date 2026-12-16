@@ -5,7 +5,7 @@ export const normalizeQuery=value=>String(value??'').trim().slice(0,80);
 export const normalizeCategory=value=>CATEGORY_IDS.includes(value)?value:'all';
 export function filterTools(tools,query='',category='all'){
   const words=normalizeQuery(query).toLocaleLowerCase().split(/\s+/).filter(Boolean);
-  return tools.filter(tool=>(normalizeCategory(category)==='all'||tool.categories.includes(category))&&words.every(word=>[tool.title,tool.promise,...tool.keywords].join(' ').toLocaleLowerCase().includes(word)));
+  return tools.filter(tool=>(normalizeCategory(category)==='all'||tool.categories.includes(category))&&words.every(word=>[tool.title,tool.task,tool.promise,...tool.keywords].join(' ').toLocaleLowerCase().includes(word)));
 }
 export function normalizePins(value,tools=catalogue){
   if(!Array.isArray(value))return[];
@@ -18,6 +18,10 @@ function writePins(pins){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(pin
 function init(){
   const search=document.querySelector('[data-tool-search]');
   const cards=new Map([...document.querySelectorAll('[data-tool]')].map(card=>[card.dataset.tool,card]));
+  const tools = catalogue.map(tool => ({
+    ...tool,
+    task: cards.get(tool.slug).querySelector('.card-category').textContent,
+  }));
   const buttons=[...document.querySelectorAll('[data-category]')];
   const count=document.querySelector('[data-result-count]');
   const empty=document.querySelector('[data-empty-state]');
@@ -40,8 +44,14 @@ function init(){
       if(tool)button.setAttribute('aria-label',`${pinned?'Unpin':'Pin'} ${tool.title}`);
     }
   }
-  function render(){const visible=filterTools(catalogue,query,category),slugs=new Set(visible.map(tool=>tool.slug));for(const [slug,card] of cards)card.hidden=!slugs.has(slug);count.textContent=`${visible.length} of ${catalogue.length} tools`;empty.hidden=visible.length!==0;for(const button of buttons)button.setAttribute('aria-pressed',String(button.dataset.category===category));updateUrl()}
+  function render(){const visible=filterTools(tools,query,category),slugs=new Set(visible.map(tool=>tool.slug));for(const [slug,card] of cards)card.hidden=!slugs.has(slug);count.textContent=`${visible.length} of ${catalogue.length} tools`;empty.hidden=visible.length!==0;for(const button of buttons)button.setAttribute('aria-pressed',String(button.dataset.category===category));updateUrl()}
   search.addEventListener('input',()=>{query=normalizeQuery(search.value);render()});
+  empty.querySelector('[data-clear-search]').addEventListener('click', () => {
+    search.value = query = '';
+    category = 'all';
+    render();
+    search.focus();
+  });
   search.form.addEventListener('submit',event=>event.preventDefault());
   for(const button of buttons)button.addEventListener('click',()=>{category=normalizeCategory(button.dataset.category);render()});
   for(const [slug,card] of cards)card.querySelector('[data-pin]').addEventListener('click',()=>{pins=pins.includes(slug)?pins.filter(item=>item!==slug):normalizePins([...pins,slug],catalogue);writePins(pins);renderPins()});

@@ -45,3 +45,70 @@
 }
 .share-close { min-width: 44px; min-height: 44px; }
 .share-qr canvas[hidden], .share-qr button[hidden] { display: none; }
+
+/* Academic homepage */
+.editorial-hero { background: var(--bg); }
+.editorial-hero .wrap {
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: clamp(1.25rem, 5vw, 4rem);
+  padding-block: clamp(2.5rem, 8vw, 6rem);
+}
+.editorial-hero .eyebrow {
+  margin-bottom: .65rem;
+  font-size: .8125rem;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+.editorial-hero h1 { font-size: clamp(2.3rem, 6.2vw, 4.65rem); }
+.editorial-hero .research-question {
+  margin-block: .65rem 1rem;
+  color: var(--fg);
+  font: 1.48rem/1.35 var(--display-font);
+}
+.hero-actions, .editorial-section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem 1.15rem;
+}
+.hero-actions { margin-top: 1.15rem; }
+.hero-actions a, .editorial-section-heading a {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 44px;
+}
+.hero-actions .editorial-primary {
+  padding-inline: .8rem;
+  background: var(--accent);
+  color: var(--bg);
+  text-decoration: none;
+  font-weight: 650;
+}
+.research-plate {
+  margin: 0;
+  padding: clamp(.7rem, 2vw, 1.15rem);
+  border: 1px solid var(--line);
+  background: var(--soft);
+}
+.research-plate img { display: block; width: 100%; height: auto; }
+.research-plate figcaption {
+  border-top: 1px solid var(--line);
+  padding-top: .6rem;
+  color: var(--muted);
+  font-size: .8125rem;
+}
+.selected-publications { padding-top: clamp(1.5rem, 5vw, 3.5rem); }
+.editorial-section-heading { justify-content: space-between; }
+.editorial-section-heading h2 {
+  margin: 0;
+  font-family: var(--display-font);
+  font-weight: 600;
+}
+.selected-publications .pubs { margin-top: .65rem; border-top: 1px solid var(--line); }
+.selected-publications i { display: block; color: var(--muted); }
+.pubs li:target { background: var(--soft); }
+@media (max-width: 44rem) {
+  .editorial-hero .wrap { grid-template-columns: minmax(0, 1fr); }
+  .research-plate { max-width: 22rem; }
+}
