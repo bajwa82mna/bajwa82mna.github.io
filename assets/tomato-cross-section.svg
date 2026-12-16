@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-200 -188 400 376" fill="none" stroke="#a66b50">
+  <defs>
+    <g id="cavity">
+      <path stroke-width="2" d="M0-20C-21-43-77-84-42-127Q0-156 42-127C77-84 21-43 0-20Z"/>
+      <path opacity=".7" d="M0-24Q-38-62-37-125M0-24Q-25-66-27-133M0-24Q-15-67-15-138M0-24V-142M0-24Q15-67 15-138M0-24Q25-66 27-133M0-24Q38-62 37-125"/>
+      <g fill="#a66b50" stroke="none">
+        <ellipse cx="-9" cy="-103" rx="3.5" ry="7" transform="rotate(-20 -9 -103)"/>
+        <ellipse cx="10" cy="-113" rx="3.5" ry="7" transform="rotate(23 10 -113)"/>
+        <ellipse cx="-18" cy="-83" rx="3.5" ry="7" transform="rotate(-37 -18 -83)"/>
+        <ellipse cx="16" cy="-79" rx="3.5" ry="7" transform="rotate(33 16 -79)"/>
+      </g>
+    </g>
+  </defs>
+  <g transform="rotate(13)">
+    <circle r="170" stroke-dasharray="1 5"/>
+    <circle r="162" stroke-width="3"/>
+    <circle r="156"/>
+    <circle r="18" stroke-width="2"/>
+    <use href="#cavity"/>
+    <use href="#cavity" transform="rotate(72)"/>
+    <use href="#cavity" transform="rotate(144)"/>
+    <use href="#cavity" transform="rotate(216)"/>
+    <use href="#cavity" transform="rotate(288)"/>
+  </g>
+</svg>
